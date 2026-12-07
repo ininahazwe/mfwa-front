@@ -6272,7 +6272,7 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
 @media (max-width:640px){
   :root{ --panel-inset:8px; --panel-radius:20px; }
 }
-#main :is(.reach, .impact-highlights){ background:#f2f5f8; } /* 2026-11-19 : Impact stories = même panneau que Mediascape */
+#main :is(.reach, .impact-highlights){ background:#f5faff; } /* 2026-11-19 : Impact stories = même panneau que Mediascape */
 
 @media (max-width:640px){ :root{ --gutter:20px; } }
 @media (min-width:641px) and (max-width:1099px){ :root{ --gutter:32px; } }
