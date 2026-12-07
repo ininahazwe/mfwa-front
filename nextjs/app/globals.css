@@ -6688,6 +6688,7 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
   overflow:hidden;
   background:var(--navy-panel);
   color:var(--white);
+  z-index: 4;
 }
 .hero-banner__bg{
   position:absolute; inset:0; z-index:-2;
