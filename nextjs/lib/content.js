@@ -190,8 +190,28 @@ const getHomeFeed = cache(async () => {
   return { hero, latest };
 });
 
+// 2026-12-07 (at Yv's call): the « classic » hero shows the very latest
+// publication (most recent Issues in Focus story, featured or not) in the
+// card at the bottom right. null if WordPress can't answer — the card is then
+// simply not rendered.
+const getLatestPublication = cache(async () => {
+  const [post] = await getWpHomePosts({ perPage: 1 }).catch((err) => {
+    console.error("getLatestPublication: unavailable —", err);
+    return [];
+  });
+  if (!post) return null;
+  return {
+    image: post.hasImage ? post.image : null,
+    title: post.heading,
+    date: post.date,
+    link: post.link,
+    linkLabel: "Read more",
+  };
+});
+
 export async function getHero() {
   return {
+    latest: await getLatestPublication(),
     // 2026-10-19 (at Yv's call): ONE carousel in the hero. The left column is
     // now a fixed statement (official tagline + lede + 2 links) instead of
     // the 4 auto-rotating `slides` below, which stay here unused: delete
@@ -319,7 +339,7 @@ const PROVISIONAL_KEY_FIGURES = [
   { count: 30, suffix: "", label: "years of impact" },
   { count: 150, suffix: "+", label: "media houses supported" },
   { count: 10000, suffix: "+", label: "journalists and civic actors trained" },
-  { count: 2000, suffix: "+", label: "impactful stories" },
+  /*{ count: 2000, suffix: "+", label: "impactful stories" },*/
   { count: 1000, suffix: "+", label: "actions carried out" },
 ];
 
@@ -654,18 +674,7 @@ export async function getCta() {
       { label: "Engage", href: "#engage" },
       { label: "Contact", href: "/contact" },
     ],
-    // Other websites banner (#7) — the live site's footer "Quick Links".
-    // `logo`: optional file in public/images/sites/ (PNG/SVG/WebP, any ratio,
-    // shown in a 32px-high white tile after the link; no file = no tile).
-    sites: {
-      title: "Our other websites",
-      items: [
-        { name: "WAMECA", host: "wameca.mfwa.org", href: "https://wameca.mfwa.org", logo: "/images/sites/wameca.png" },
-        { name: "The Fourth Estate", host: "thefourthestategh.com", href: "https://thefourthestategh.com/", logo: "/images/sites/the-fourth-estate.svg" },
-        { name: "Fact-Check Ghana", host: "fact-checkghana.com", href: "https://fact-checkghana.com/", logo: "/images/sites/fact-check-ghana.png" },
-        { name: "MediaGB", host: "mediagb.org", href: "https://mediagb.org", logo: "/images/sites/mediagb.png" },
-      ],
-    },
+    // The « Our other websites » banner moved to getFooter() (2026-12-07).
   };
 }
 
@@ -686,6 +695,19 @@ export async function getFooter() {
       { label: "Our Impact", href: "/impact-stories" },
       { label: "About us", href: "/about-us" },
     ],
+    // « Our other websites » banner (#7) — the live site's footer "Quick Links". 2026-12-07 (at Yv's call): moved here from getCta(), shown just above the footer's bottom bar.
+    // `logo`: optional file in public/images/sites/ (PNG/SVG/WebP, any ratio,
+    // shown in a 32px-high white tile after the link; no file = no tile).
+    sites: {
+      title: "Our other websites",
+      items: [
+        { name: "WAMECA", host: "wameca.mfwa.org", href: "https://wameca.mfwa.org", logo: "/images/sites/wameca.png" },
+        { name: "The Fourth Estate", host: "thefourthestategh.com", href: "https://thefourthestategh.com/", logo: "/images/sites/the-fourth-estate.svg" },
+        { name: "Fact-Check Ghana", host: "fact-checkghana.com", href: "https://fact-checkghana.com/", logo: "/images/sites/fact-check-ghana.png" },
+        { name: "MediaGB", host: "mediagb.org", href: "https://mediagb.org", logo: "/images/sites/mediagb.png" },
+        { name: "DPI Africa", host: "dpi.africa", href: "https://dpi.africa" },
+      ],
+    },
     social: [
       { network: "LinkedIn", url: "#" },
       { network: "X (Twitter)", url: "#" },

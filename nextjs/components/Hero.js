@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import FadeImg from "./FadeImg";
+import HeroBanner from "./HeroBanner";
 import HeroTopo from "./HeroTopo";
 
 // Ports initHeroCarousel() (the editorial hero__intro slides) from
@@ -170,7 +171,7 @@ const STACKED_TOPO_VIEWBOX = "0 0 1650 500";
 // CSS: "Carrousel « side »" and "Carrousel « classic »" blocks at the end of
 // globals.css (the "classic" width limit is 1720px).
 const CAROUSEL_VARIANT = "side"; // "side" | "classic"
-const SIDE = CAROUSEL_VARIANT === "side";
+const SIDE = CAROUSEL_VARIANT === "classic";
 
 const ICON_PROPS = {
   width: 30, height: 30, viewBox: "0 0 32 32", fill: "none", stroke: "currentColor",
@@ -192,7 +193,7 @@ const ICON_ABOUT = (
   </svg>
 );
 
-export default function Hero({ data }) {
+function HeroSide({ data }) {
   // 2026-10-19 (at Yv's call): one carousel only in the hero. With
   // `data.intro` (see getHero()) the left column is a fixed statement —
   // no rotating slides, no autoplay, no slider controls, no swipe
@@ -546,4 +547,11 @@ export default function Hero({ data }) {
       )}
     </section>
   );
+}
+
+// 2026-12-07 (at Yv's call): "classic" is now the banner (HeroBanner.js):
+// 500px photo background picked at random on each load, title on the right,
+// latest publication card at the bottom right. "side" is unchanged.
+export default function Hero({ data }) {
+  return SIDE ? <HeroSide data={data} /> : <HeroBanner data={data} />;
 }

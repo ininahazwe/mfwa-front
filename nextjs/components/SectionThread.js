@@ -67,7 +67,7 @@ export default function SectionThread({ containerId = "main" }) {
 
       // Every section of <main> after the Hero that carries a heading.
       const sections = [...main.children]
-        .filter((el) => el !== root && !el.classList.contains("hero"))
+        .filter((el) => el !== root && !el.classList.contains("hero") && !el.classList.contains("hero-banner"))
         .map((el) => ({ el, anchor: el.querySelector("h2") }))
         .filter((s) => s.anchor);
       if (sections.length < 2) return;

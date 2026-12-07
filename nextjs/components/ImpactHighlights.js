@@ -11,6 +11,25 @@ const ARROW = (
   </svg>
 );
 
+// 2026-12-07 (at Yv's call): API titles are sometimes very long and break the
+// layout — cut by WORDS (not characters) and end with "…". Tune the limits here.
+const MAX_TITLE_WORDS = { featured: 10, compact: 8 };
+
+function truncateWords(text, max) {
+  const words = String(text ?? "").trim().split(/\s+/).filter(Boolean);
+  if (words.length <= max) return { text: words.join(" "), truncated: false };
+  return { text: `${words.slice(0, max).join(" ").replace(/[\s.,;:–—-]+$/, "")}…`, truncated: true };
+}
+
+function StoryHeading({ heading, max }) {
+  const { text, truncated } = truncateWords(heading, max);
+  return (
+    <h3 className="impact-story__heading" title={truncated ? heading : undefined}>
+      {text}
+    </h3>
+  );
+}
+
 function Tags({ tag }) {
   return (
     <p className="impact-story__tag">
@@ -80,7 +99,7 @@ export default function ImpactHighlights({ data }) {
             </figure>
             <div className="impact-story__body">
               <Tags tag={data.featured.tag} />
-              <h3 className="impact-story__heading">{data.featured.heading}</h3>
+              <StoryHeading heading={data.featured.heading} max={MAX_TITLE_WORDS.featured} />
               <Meta story={data.featured} />
               {data.featured.excerpt && <p className="impact-story__excerpt">{data.featured.excerpt}</p>}
               <span className="impact-story__cta">
@@ -100,7 +119,7 @@ export default function ImpactHighlights({ data }) {
                 </figure>
                 <div className="impact-story__body">
                   <Tags tag={story.tag} />
-                  <h3 className="impact-story__heading">{story.heading}</h3>
+                  <StoryHeading heading={story.heading} max={MAX_TITLE_WORDS.compact} />
                   <Meta story={story} />
                 </div>
               </a>

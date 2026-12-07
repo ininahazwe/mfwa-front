@@ -53,8 +53,8 @@ function Swatch({ color }) {
 export default function Reach({ data, children }) {
   const [activeCountry, setActiveCountry] = useState(null);
 
-  // 4 columns (2026-11-24, at Yv's call), filled top to bottom
-  const COLS = 4;
+  // 2 columns (2026-12-07, at Yv's call; was 4 since 2026-11-24), filled top to bottom
+  const COLS = 2;
   const perCol = Math.ceil(data.countries.length / COLS);
   const cols = Array.from({ length: COLS }, (_, i) => data.countries.slice(i * perCol, (i + 1) * perCol)).filter((c) => c.length);
   const coveredIds = new Set(data.countries.map((c) => c.id));

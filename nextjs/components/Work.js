@@ -41,24 +41,27 @@ const ICONS = {
 export default function Work({ data, children }) {
   return (
     <section className="work" id="our-work">
-      {/* 2026-11-02 (Yv): same split as « Our reach » (.reach__inner) — title,
-          text and link in a column on the left, programmes and expertise on
-          the right. Previous markup: .work__head > .work__intro (eyebrow +
-          title) + .work__summary (text + link), grid full width below. */}
-      <div className="work__inner">
+      {/* 2026-12-07 (Yv): back to the earlier layout — title on the left, text +
+          link on the right, then the 4 cards across the full width, expertise
+          pillars below. No eyebrow, white background. Previous split layout
+          (intro left, grid + pillars right): components/Work.js.bak-head-layout. */}
+      <div className="work__head">
         <Reveal as="div" className="work__intro">
           <h2 className="work__title">{data.title}</h2>
-          <p className="work__text">{data.text}</p>
+        </Reveal>
+
+        <div className="work__summary">
+          <p className="work__summary-text">{data.text}</p>
           <a className="work__link" href={data.link.href}>
             {data.link.label}
             <svg width="15" height="9" viewBox="0 0 15 9" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M0 4.5h13M9.4 1 13 4.5 9.4 8" />
             </svg>
           </a>
-        </Reveal>
+        </div>
+      </div>
 
-        <div className="work__body">
-          <Reveal as="div" className="work__grid" stagger>
+      <Reveal as="div" className="work__grid" stagger>
             {data.items.map((item) => (
               <a className={`work__item${item.tone ? ` work__item--${item.tone}` : ""}`} href={item.href} key={item.num}>
                 {/* 2026-11-04 (at Yv's call, card model supplied): a rounded card
@@ -94,9 +97,7 @@ export default function Work({ data, children }) {
               </a>
             ))}
           </Reveal>
-          {children}
-        </div>
-      </div>
+      {children}
     </section>
   );
 }
