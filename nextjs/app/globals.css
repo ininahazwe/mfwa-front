@@ -3881,8 +3881,8 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
   padding-top:28px;
 }
 
-/* -- Bandeau « Our other websites » au-dessus du pied de page (#7) ------ */
-.cta__sites{
+/* -- Bandeau « Our other websites » (#7) — composant components/OtherSites.js, rendu en haut du pied de page. 2026-12-08 : classes .cta__sites* renommées .other-sites* ------ */
+.other-sites{
   position:relative;
   z-index:2;
   display:flex;
@@ -3892,7 +3892,7 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
   padding:22px 0 clamp(26px, 4vh, 36px);
   border-top:1px solid rgba(255,255,255,.2);
 }
-.cta__sites-title{
+.other-sites-title{
   flex:none;
   margin:0;
   font-size:var(--fs-label);
@@ -3901,7 +3901,7 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
   text-transform:uppercase;
   color:rgba(255,255,255,.7);
 }
-.cta__sites-list{
+.other-sites-list{
   flex:1 1 auto;
   display:grid;
   grid-template-columns:repeat(4, minmax(0, 1fr));
@@ -3910,7 +3910,7 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
   margin:0;
   padding:0;
 }
-.cta__sites-list a{
+.other-sites-list a{
   display:grid;
   grid-template-columns:1fr auto;
   align-items:center;
@@ -3923,17 +3923,17 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
   color:var(--white);
   transition:background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
 }
-.cta__sites-list a:hover{ background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.6); }
-.cta__site-name{ font-size:var(--fs-body); font-weight:700; }
-.cta__site-host{ grid-column:1; font-size:var(--fs-small); color:rgba(255,255,255,.62); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.cta__site-arrow{ grid-column:2; grid-row:1 / span 2; opacity:.7; }
+.other-sites-list a:hover{ background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.6); }
+.other-sites__site-name{ font-size:var(--fs-body); font-weight:700; }
+.other-sites__site-host{ grid-column:1; font-size:var(--fs-small); color:rgba(255,255,255,.62); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.other-sites__site-arrow{ grid-column:2; grid-row:1 / span 2; opacity:.7; }
 /* Logo du site, après le lien : tuile blanche de 32px de haut, donc plus basse
    que le bloc nom + adresse — la hauteur du bandeau ne change pas. La place
    qu'il peut prendre dépend de la largeur de SA carte (container query sur le
    <li>) : on garde toujours de quoi écrire « Fact-Check Ghana » (~142px) sur
    une ligne. Carte trop étroite = pas de logo, la flèche reste. */
-.cta__sites-list li{ container-type:inline-size; }
-.cta__site-logo{
+.other-sites-list li{ container-type:inline-size; }
+.other-sites__site-logo{
   grid-column:2;
   grid-row:1 / span 2;
   display:none;
@@ -3947,26 +3947,26 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
   background:#fff;
   overflow:hidden;
 }
-.cta__site-logo img{ display:block; height:100%; width:auto; max-width:100%; object-fit:contain; }
+.other-sites__site-logo img{ display:block; height:100%; width:auto; max-width:100%; object-fit:contain; }
 @container (min-width:216px){
-  .cta__site-logo{ display:flex; --site-logo-max:32px; }
-  .cta__sites-list a:has(.cta__site-logo) .cta__site-arrow{ display:none; }
+  .other-sites__site-logo{ display:flex; --site-logo-max:32px; }
+  .other-sites-list a:has(.other-sites__site-logo) .other-sites__site-arrow{ display:none; }
 }
-@container (min-width:232px){ .cta__site-logo{ --site-logo-max:48px; } }
-@container (min-width:250px){ .cta__site-logo{ --site-logo-max:66px; } }
-@container (min-width:290px){ .cta__site-logo{ --site-logo-max:96px; } }
+@container (min-width:232px){ .other-sites__site-logo{ --site-logo-max:48px; } }
+@container (min-width:250px){ .other-sites__site-logo{ --site-logo-max:66px; } }
+@container (min-width:290px){ .other-sites__site-logo{ --site-logo-max:96px; } }
 /* 901–1439px : quatre cartes côte à côte sont étroites ; le titre du bandeau
    passe sur deux lignes (plus bas que les cartes) pour leur laisser la place. */
 @media (min-width:901px) and (max-width:1439px){
-  .cta__sites-title{ max-width:86px; line-height:1.5; }
+  .other-sites-title{ max-width:86px; line-height:1.5; }
 }
 
 @media (max-width:900px){
-  .cta__sites{ flex-direction:column; align-items:flex-start; gap:14px; }
-  .cta__sites-list{ width:100%; grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .other-sites{ flex-direction:column; align-items:flex-start; gap:14px; }
+  .other-sites-list{ width:100%; grid-template-columns:repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width:480px){
-  .cta__sites-list{ grid-template-columns:1fr; }
+  .other-sites-list{ grid-template-columns:1fr; }
 }
 
 /* -- Partners Highlights : funders sous les statistiques (#17 / #5) ----- */
@@ -6322,7 +6322,7 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
 .work__item--lavender{ --card-bg:#ece7fb; }
 .work__item--navy{ --card-bg:#e4eefa; }
 .work__item--green{ --card-bg:#e3f3ea; }
-.work__item:nth-child(even){ flex-direction:column-reverse; }
+/* 2026-12-08 (at Yv's call): every card reads title first, then photo — the even-card flip (column-reverse) is removed. */
 .work__item + .work__item::before{ display:none !important; }
 .work__grid{ column-gap:clamp(14px, 1.6vw, 24px); }
 .work__body .work__grid{ row-gap:clamp(14px, 1.6vw, 24px); }
@@ -6862,11 +6862,36 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
    2026-12-07 (at Yv's call) — « Our other websites » : le bandeau est dans le
    pied de page, juste au-dessus de .footer-bottom (il était sous la section
    Cta), avec un 5e site (dpi.africa). Titre au-dessus, 5 cartes sur une ligne ;
-   2 colonnes sous 900px, 1 sous 480px (règles .cta__sites plus haut).
+   2 colonnes sous 900px, 1 sous 480px (règles .other-sites plus haut).
    ============================================================ */
-.site-footer .cta__sites{ flex-direction:column; align-items:flex-start; gap:14px; padding-bottom:clamp(22px, 3.5vh, 30px); }
-.site-footer .cta__sites-title{ max-width:none; }
-.site-footer .cta__sites-list{ width:100%; }
+.site-footer .other-sites{ flex-direction:column; align-items:flex-start; gap:14px; padding-bottom:clamp(22px, 3.5vh, 30px); }
+.site-footer .other-sites-title{ max-width:none; }
+.site-footer .other-sites-list{ width:100%; }
 @media (min-width:901px){
-  .site-footer .cta__sites-list{ grid-template-columns:repeat(5, minmax(0, 1fr)); }
+  .site-footer .other-sites-list{ grid-template-columns:repeat(5, minmax(0, 1fr)); }
 }
+
+/* 2026-12-08 (at Yv's call) — « Our other websites » : chaque carte empile ses
+   éléments, centrés sur l'axe horizontal : nom du site, adresse, puis logo.
+   Le logo n'est plus limité par la largeur de la carte (plus de container
+   query) ; la flèche est retirée (le survol suffit). */
+.other-sites .other-sites-list a{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:6px;
+  padding:16px 14px;
+  text-align:center;
+}
+.other-sites .other-sites__site-host{ max-width:100%; }
+.other-sites .other-sites__site-logo{
+  display:flex;
+  grid-column:auto; grid-row:auto;
+  height:40px;
+  min-width:0;
+  max-width:min(100%, 120px);
+  margin-top:8px;
+}
+.other-sites .other-sites__site-arrow{ display:none; }
+

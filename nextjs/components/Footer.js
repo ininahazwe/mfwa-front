@@ -1,8 +1,8 @@
 "use client";
 
-// API: footer.sites { title, items[] { name, host, href, logo? } }, footer.nav[], footer.social[] { network, url }, footer.credential? { image, caption }, footer.legal[]
+// API: footer.sites (see OtherSites.js), footer.nav[], footer.social[] { network, url }, footer.credential? { image, caption }, footer.legal[]
 import FadeImg from "./FadeImg";
-import SiteLogo from "./SiteLogo";
+import OtherSites from "./OtherSites";
 import Link from "next/link";
 import { useFooterReveal } from "../lib/hooks";
 
@@ -28,6 +28,9 @@ export default function Footer({ data }) {
   const ref = useFooterReveal();
   return (
     <footer className="site-footer" ref={ref}>
+
+      <OtherSites data={data.sites} />
+
       <div className="footer-links">
         <div className="footer-brand">
           <Link className="footer-logo-crop" href="/" aria-label={data.homeAriaLabel}>
@@ -79,26 +82,6 @@ export default function Footer({ data }) {
           </div>
         )}
       </div>
-
-      {data.sites && (
-        <div className="cta__sites">
-          <p className="cta__sites-title">{data.sites.title}</p>
-          <ul className="cta__sites-list">
-            {data.sites.items.map((site) => (
-              <li key={site.href}>
-                <a href={site.href} target="_blank" rel="noopener noreferrer">
-                  <span className="cta__site-name">{site.name}</span>
-                  <span className="cta__site-host">{site.host}</span>
-                  <SiteLogo src={site.logo} name={site.name} />
-                  <svg className="cta__site-arrow" width="11" height="11" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M3 1h6v6M9 1 1 9" />
-                  </svg>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
 
       <div className="footer-bottom">
         <p className="footer-copy">{data.copy}</p>

@@ -706,7 +706,7 @@ export async function getFooter() {
         { name: "The Fourth Estate", host: "thefourthestategh.com", href: "https://thefourthestategh.com/", logo: "/images/sites/the-fourth-estate.svg" },
         { name: "Fact-Check Ghana", host: "fact-checkghana.com", href: "https://fact-checkghana.com/", logo: "/images/sites/fact-check-ghana.png" },
         { name: "MediaGB", host: "mediagb.org", href: "https://mediagb.org", logo: "/images/sites/mediagb.png" },
-        { name: "DPI Africa", host: "dpi.africa", href: "https://dpi.africa" },
+        { name: "DPI Africa", host: "dpi.africa", href: "https://dpi.africa", logo: "/images/sites/dpi-logo.png" },
       ],
     },
     social: [

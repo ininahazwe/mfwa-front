@@ -24,12 +24,18 @@ const TOPO_STRIP = "0 405 600 170";
 //               in a horizontal row, each with its description line.
 const KEY_FIGURES_VARIANT = "figures"; // "inline" | "figures"
 
+// 2026-12-08 (at Yv's call): the animated contour lines behind the figures are
+// hidden. Set to true to bring them back (CSS: .keystats-topo in globals.css).
+const SHOW_TOPO = false;
+
 export default function KeyStats({ data, embedded = false, variant }) {
   if (!data?.stats?.length) return null;
   if (variant === "statement" && KEY_FIGURES_VARIANT === "figures" && data.statementPlain) {
     return (
       <section className="keystats keystats--statement keystats--figures" id="key-figures" aria-label={data.label}>
-        <HeroTopo paths={PAGE_TOPO.programmes.paths} viewBox={TOPO_STRIP} mirror={false} host=".keystats" className="keystats-topo" />
+        {SHOW_TOPO && (
+          <HeroTopo paths={PAGE_TOPO.programmes.paths} viewBox={TOPO_STRIP} mirror={false} host=".keystats" className="keystats-topo" />
+        )}
         <Reveal as="h2" className="keystats__statement">
           {data.statementPlain.map((part, i) =>
             typeof part === "string" ? (
