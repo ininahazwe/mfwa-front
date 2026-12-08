@@ -6895,3 +6895,85 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
 }
 .other-sites .other-sites__site-arrow{ display:none; }
 
+/* ============================================================
+   2026-12-08 (at Yv's call) — « Latest opportunities » : même en-tête que
+   « What we do » (.work__head) — titre à gauche, texte + lien à droite —
+   puis la liste dessous, en 2 colonnes de 3 (remplies de haut en bas).
+   Mobile (≤900px) : tout en une colonne.
+   ============================================================ */
+.opps__inner{ display:block; }
+.opps__intro{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);
+  align-items:start;
+  gap:clamp(24px, 4vw, 64px);
+}
+.opps__intro .opps__title{ margin:0; }
+.opps__summary .opps__text{ margin:0; max-width:40ch; }
+.opps__list{
+  margin-top:clamp(36px, 5vh, 64px);
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  grid-template-rows:repeat(3, auto);
+  grid-auto-flow:column;
+  column-gap:clamp(16px, 2vw, 28px);
+  row-gap:10px;
+}
+@media (max-width:900px){
+  .opps__intro{ grid-template-columns:minmax(0, 1fr); gap:20px; }
+  .opps__list{ grid-template-columns:minmax(0, 1fr); grid-template-rows:none; grid-auto-flow:row; }
+}
+
+/* ============================================================
+   2026-12-08 (at Yv's call) — Rythme des fonds : alternance blanc / panneau
+   pâle (#f5faff), le sombre n'est gardé que pour la conclusion (CTA + footer).
+     Impact stories  panneau  | Latest  blanc | Reach  panneau
+     Opportunities   BLANC (était bleu nuit) | Funders  PANNEAU (était blanc)
+     CTA             bleu nuit #0c2137 (était anthracite), même famille que le footer
+   Version précédente : globals.css.bak-bg-rhythm.
+   ============================================================ */
+
+/* -- Opportunities : fond blanc, lignes teintées, date marine ---------- */
+#main .opps{
+  margin-inline:0;
+  padding-inline:var(--gutter);
+  border-radius:0;
+  background:var(--white);
+  color:var(--navy-ink);
+}
+.opps .eyebrow{ color:var(--navy); }
+.opps__title{ color:var(--navy-ink); }
+.opps__text{ color:var(--ink-muted); }
+.opps__all{ color:var(--blue); }
+.opps__link{
+  background:#f5faff;
+  border:1px solid var(--work-hairline, #dde5ec);
+}
+.opps__link:hover,
+.opps__link:focus-visible{ background:#eaf1fa; border-color:#c9d6e2; }
+.opps__date{ background:var(--navy); color:var(--white); }
+.opps__day{ color:var(--white); }
+.opps__month{ color:rgba(255,255,255,.78); }
+.opps__tag{ color:var(--ink-muted); }
+.opps__heading{ color:var(--navy-ink); }
+.opps__go{ background:#e4eefa; color:var(--navy-ink); }
+.opps__link:hover .opps__go,
+.opps__link:focus-visible .opps__go{ background:var(--red); color:var(--white); }
+
+/* -- Funders : panneau pâle arrondi, comme Impact stories et Reach ------- */
+#main .funders{
+  margin-inline:var(--panel-inset);
+  padding-inline:calc(var(--gutter) - var(--panel-inset));
+  border-radius:var(--panel-radius);
+  background:#f5faff;
+  overflow:hidden; /* le rail de logos déborde vers le bord droit : on le coupe au bord du panneau */
+}
+.funders__logos a{ background:var(--white); }
+.funders__logos a:hover{ box-shadow:0 6px 18px rgba(11,29,51,.10); }
+.funders__entry{ background:var(--white); border:1px solid var(--work-hairline, #dde5ec); }
+.funders__entry:hover,
+.funders__entry:focus-visible{ background:#eaf1fa; }
+
+/* -- CTA : bleu nuit du site (voile sur la photo), même famille que le footer -- */
+.cta{ background:#0c2137; }
+.cta::before{ background:rgba(12,33,55,.86); }
+

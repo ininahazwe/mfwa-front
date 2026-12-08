@@ -1,3 +1,5 @@
+// 2026-12-08 (at Yv's call): same head as « What we do » (title left, text + link
+// right), then the list below in two columns of 3 (6 opportunities).
 // "Latest opportunities" — homepage, between "What we do" and "Our expertise"
 // (2026-10-30, at Yv's call).
 // API: opportunities { eyebrow, title, text, viewAll { label, href },
@@ -45,11 +47,13 @@ export default function HomeOpportunities({ data }) {
               data.title
             )}
           </h2>
-          <p className="opps__text">{data.text}</p>
-          <a className="opps__all" href={data.viewAll.href}>
-            {data.viewAll.label}
-            {ARROW}
-          </a>
+          <div className="opps__summary">
+            <p className="opps__text">{data.text}</p>
+            <a className="opps__all" href={data.viewAll.href}>
+              {data.viewAll.label}
+              {ARROW}
+            </a>
+          </div>
         </Reveal>
 
         <Reveal as="ol" className="opps__list" stagger>

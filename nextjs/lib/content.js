@@ -426,7 +426,8 @@ export async function getWork() {
 // in lib/wp.js), shown as a dated list on a navy band rather than as image
 // cards, to vary from "What's happening" and "Impact stories". If WordPress
 // can't answer, or there is nothing to show, the band is simply not rendered.
-const HOME_OPPORTUNITIES_COUNT = 4;
+// 2026-12-08 (at Yv's call): 6 (was 4) — two columns of 3 on the homepage.
+const HOME_OPPORTUNITIES_COUNT = 6;
 
 export async function getHomeOpportunities() {
   const res = await getOpportunityPosts({ page: 1, perPage: HOME_OPPORTUNITIES_COUNT }).catch((err) => {
