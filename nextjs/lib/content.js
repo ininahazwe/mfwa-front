@@ -195,24 +195,27 @@ const getHomeFeed = cache(async () => {
 // publication (most recent Issues in Focus story, featured or not) in the
 // card at the bottom right. null if WordPress can't answer — the card is then
 // simply not rendered.
-const getLatestPublication = cache(async () => {
-  const [post] = await getWpHomePosts({ perPage: 1 }).catch((err) => {
-    console.error("getLatestPublication: unavailable —", err);
+// 2026-12-08 (at Yv's call): the card is now a carousel of the 4 most recent
+// publications (was: the single latest one). [] if WordPress can't answer.
+const HERO_LATEST_COUNT = 4;
+const getLatestPublications = cache(async () => {
+  const posts = await getWpHomePosts({ perPage: HERO_LATEST_COUNT }).catch((err) => {
+    console.error("getLatestPublications: unavailable —", err);
     return [];
   });
-  if (!post) return null;
-  return {
+  return posts.map((post) => ({
+    id: post.id,
     image: post.hasImage ? post.image : null,
     title: post.heading,
     date: post.date,
     link: post.link,
     linkLabel: "Read more",
-  };
+  }));
 });
 
 export async function getHero() {
   return {
-    latest: await getLatestPublication(),
+    latest: await getLatestPublications(), // array (see HeroBanner.js)
     // 2026-10-19 (at Yv's call): ONE carousel in the hero. The left column is
     // now a fixed statement (official tagline + lede + 2 links) instead of
     // the 4 auto-rotating `slides` below, which stay here unused: delete

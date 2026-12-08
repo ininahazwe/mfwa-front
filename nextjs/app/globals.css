@@ -6684,7 +6684,7 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
 .hero-banner{
   position:relative;
   isolation:isolate;
-  height:500px;
+  height:700px; /* 2026-12-08 : 500px -> 700px */
   overflow:hidden;
   background:var(--navy-panel);
   color:var(--white);
@@ -6735,7 +6735,7 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
 .hero-banner__card{
   position:relative;
   display:grid;
-  grid-template-columns:clamp(150px, 20vw, 260px) minmax(0, 1fr);
+  grid-template-columns:minmax(0, 1fr); /* les diapositives s'empilent dans la même cellule */
   width:min(100%, 620px);
   min-height:150px;
   background:var(--white);
@@ -6745,7 +6745,7 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
 }
 .hero-banner__card-media{ position:relative; min-height:100%; background:var(--cream); }
 .hero-banner__card-media img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-.hero-banner__card:not(:has(.hero-banner__card-media)){ grid-template-columns:minmax(0, 1fr); }
+.hero-banner__slide:not(:has(.hero-banner__card-media)){ grid-template-columns:minmax(0, 1fr); }
 .hero-banner__card-body{
   display:flex;
   flex-direction:column;
@@ -6817,7 +6817,8 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
 @media (max-width:640px){
   .hero-banner__inner{ padding-inline:20px; }
   #main .hero-banner .hero__title{ left:20px; max-width:calc(100% - 40px); top:calc((100% - 150px) / 2); }
-  .hero-banner__card{ grid-template-columns:96px minmax(0, 1fr); min-height:0; }
+  .hero-banner__card{ min-height:0; }
+  .hero-banner__slide{ grid-template-columns:96px minmax(0, 1fr); }
   #main .hero-banner .hero__title{ font-size:clamp(30px, 8.4vw, 38px); }
 }
 @media (prefers-reduced-motion:reduce){
@@ -7081,3 +7082,119 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
   .pnews__media img, .pnews__go, .pnews__all svg{ transition:none; }
   .pnews__card:hover .pnews__media img{ transform:none; }
 }
+
+/* ============================================================
+   2026-12-08 (at Yv's call) — Hero : la carte « Latest publication » devient un
+   carrousel des 4 dernières publications (fondu, flèches discrètes en bas de la
+   carte). Le design de la carte ne change pas : chaque diapositive reprend
+   l'ancienne mise en page (photo à gauche, texte à droite).
+   ============================================================ */
+.hero-banner__slide{
+  grid-area:1 / 1;
+  position:relative;
+  display:grid;
+  grid-template-columns:clamp(150px, 20vw, 260px) minmax(0, 1fr);
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(8px);
+  transition:opacity .5s ease, transform .5s ease, visibility .5s;
+}
+.hero-banner__slide.is-active{ opacity:1; visibility:visible; transform:none; }
+.hero-banner__nav{
+  position:absolute;
+  right:12px;
+  bottom:10px;
+  z-index:3;
+  display:flex;
+  gap:6px;
+}
+.hero-banner__nav button{
+  display:grid;
+  place-items:center;
+  width:28px;
+  height:28px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:rgba(19, 49, 92, .07);
+  color:var(--navy-ink);
+  opacity:.7;
+  cursor:pointer;
+  transition:background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
+}
+.hero-banner__nav button:hover,
+.hero-banner__nav button:focus-visible{ background:var(--navy); color:var(--white); opacity:1; }
+.hero-banner__nav button:focus-visible{ outline:2px solid var(--blue); outline-offset:2px; }
+@media (prefers-reduced-motion:reduce){
+  .hero-banner__slide{ transition:none; transform:none; }
+}
+
+/* ============================================================
+   2026-12-08 (at Yv's call) — Carrousel du hero : l'image et le texte ont chacun
+   leur fondu (entrée en fade-in, sortie en fade-out), le texte avec 1 s de
+   décalage sur l'image, à l'entrée comme à la sortie. La diapositive elle-même
+   ne bouge plus ni ne s'estompe : seul son contenu change d'opacité ; elle
+   n'est masquée qu'une fois les deux fondus terminés (1 s + 0,7 s).
+   ============================================================ */
+.hero-banner{ --slide-fade:.7s; --slide-gap:1s; }
+.hero-banner__slide{
+  opacity:1;
+  transform:none;
+  visibility:hidden;
+  transition:visibility 0s linear calc(var(--slide-fade) + var(--slide-gap) + .1s);
+}
+.hero-banner__slide.is-active{ visibility:visible; transition-delay:0s; }
+.hero-banner__card-media,
+.hero-banner__card-body{ opacity:0; }
+.hero-banner__slide.is-active .hero-banner__card-media,
+.hero-banner__slide.is-active .hero-banner__card-body{ opacity:1; }
+.hero-banner__card-media{ transition:opacity var(--slide-fade) ease 0s; }
+.hero-banner__card-body{ transition:opacity var(--slide-fade) ease var(--slide-gap); }
+@media (prefers-reduced-motion:reduce){
+  .hero-banner__slide,
+  .hero-banner__card-media,
+  .hero-banner__card-body{ transition:none; }
+}
+
+/* ============================================================
+   2026-12-08 (at Yv's call) — « Plus de couleur »
+   (1 et 2 annulés, voir plus bas ; « Key figures » en #f5f5f5)
+   4. étiquettes d'articles en pastille à la couleur du programme (data-tone,
+      voir lib/tone.js).
+   Version précédente : globals.css.bak-colors.
+   ============================================================ */
+:root{
+  --smoke:#f5f5f5;                 /* whitesmoke */
+  --tone-red-bg:#fce8e6;    --tone-red:#e5383b;      --tone-red-ink:#9b1c1f;
+  --tone-lavender-bg:#ece7fb; --tone-lavender:#7b61d9; --tone-lavender-ink:#4b3a9a;
+  --tone-navy-bg:#e4eefa;   --tone-navy:#1b4b8f;     --tone-navy-ink:#13315c;
+  --tone-green-bg:#e3f3ea;  --tone-green:#2f9e6a;    --tone-green-ink:#1d6844;
+}
+
+/* Fonds : retour à la version précédente (annulation des options 1 et 2 — Yv, 2026-12-08).
+   Seul « Key figures » change : fond #f5f5f5. */
+.keystats--figures{ background:#f5f5f5; }
+
+/* 4. étiquettes d'articles : pastille à la couleur du programme */
+:is(.story__tag, .impact-story__tag)[data-tone]{
+  display:inline-flex;
+  align-items:center;
+  align-self:flex-start;
+  gap:7px;
+  padding:4px 11px 4px 9px;
+  border-radius:999px;
+  background:var(--tone-bg);
+  color:var(--tone-ink);
+}
+:is(.story__tag, .impact-story__tag)[data-tone]::before{
+  content:"";
+  flex:none;
+  width:8px; height:8px;
+  border-radius:50%;
+  background:var(--tone-dot);
+}
+:is(.story__tag, .impact-story__tag)[data-tone] span{ color:inherit; opacity:.6; margin:0; }
+[data-tone="red"]{ --tone-bg:var(--tone-red-bg); --tone-dot:var(--tone-red); --tone-ink:var(--tone-red-ink); }
+[data-tone="lavender"]{ --tone-bg:var(--tone-lavender-bg); --tone-dot:var(--tone-lavender); --tone-ink:var(--tone-lavender-ink); }
+[data-tone="navy"]{ --tone-bg:var(--tone-navy-bg); --tone-dot:var(--tone-navy); --tone-ink:var(--tone-navy-ink); }
+[data-tone="green"]{ --tone-bg:var(--tone-green-bg); --tone-dot:var(--tone-green); --tone-ink:var(--tone-green-ink); }

@@ -4,6 +4,7 @@
 import { Fragment } from "react";
 import Reveal from "./Reveal";
 import FadeImg from "./FadeImg";
+import { toneOf } from "../lib/tone";
 
 const ARROW = (
   <svg width="15" height="9" viewBox="0 0 15 9" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -30,9 +31,9 @@ function StoryHeading({ heading, max }) {
   );
 }
 
-function Tags({ tag }) {
+function Tags({ tag, story }) {
   return (
-    <p className="impact-story__tag">
+    <p className="impact-story__tag" data-tone={toneOf(story ?? { tag })}>
       {tag.map((t, i) => (
         <Fragment key={t}>
           {i > 0 && (
@@ -98,7 +99,7 @@ export default function ImpactHighlights({ data }) {
               <FadeImg src={data.featured.image.src} alt={data.featured.image.alt} removeOnError />
             </figure>
             <div className="impact-story__body">
-              <Tags tag={data.featured.tag} />
+              <Tags tag={data.featured.tag} story={data.featured} />
               <StoryHeading heading={data.featured.heading} max={MAX_TITLE_WORDS.featured} />
               <Meta story={data.featured} />
               {data.featured.excerpt && <p className="impact-story__excerpt">{data.featured.excerpt}</p>}
@@ -118,7 +119,7 @@ export default function ImpactHighlights({ data }) {
                   <FadeImg src={story.image.src} alt={story.image.alt} removeOnError />
                 </figure>
                 <div className="impact-story__body">
-                  <Tags tag={story.tag} />
+                  <Tags tag={story.tag} story={story} />
                   <StoryHeading heading={story.heading} max={MAX_TITLE_WORDS.compact} />
                   <Meta story={story} />
                 </div>

@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import Reveal from "./Reveal";
 import StoryMedia from "./StoryMedia";
+import { toneOf } from "../lib/tone";
 
 // "What's happening" — homepage (reworked 2026-10-19, at Yv's call).
 // - The 3 most recent posts come from WordPress (getLatestStories() →
@@ -89,7 +90,7 @@ export default function Latest({ data }) {
                 <StoryMedia story={story} />
                 <div className="story__body">
                   {story.tag.length > 0 && (
-                    <p className="story__tag">
+                    <p className="story__tag" data-tone={toneOf(story)}>
                       {story.tag.map((t, i) => (
                         <Fragment key={t}>
                           {i > 0 && <span>·</span>} {t}{" "}
