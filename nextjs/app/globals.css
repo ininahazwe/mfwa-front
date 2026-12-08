@@ -13,7 +13,7 @@
   --white:           #ffffff;
   --ink-muted:       #586a7e;   /* 2026-10-21 (a11y) : était #63758a — 4,2:1 seulement sur les fonds pâles, ≥4,7:1 désormais */
   --panel-muted:     #a6b6c6;
-  --hairline:        #ebebeb;
+  --hairline:        #334152;
 
   /* 2026-11-04 (tasteskill.dev): fixed side padding, content width capped at
      --page-max and centred — the margin grows only on wide screens.
@@ -6684,7 +6684,7 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
 .hero-banner{
   position:relative;
   isolation:isolate;
-  height:700px; /* 2026-12-08 : 500px -> 700px */
+  height:70vh; /* 2026-12-08 : 500px -> 700px */
   overflow:hidden;
   background:var(--navy-panel);
   color:var(--white);
@@ -7173,7 +7173,7 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
 
 /* Fonds : retour à la version précédente (annulation des options 1 et 2 — Yv, 2026-12-08).
    Seul « Key figures » change : fond #f5f5f5. */
-.keystats--figures{ background:#f5f5f5; }
+.keystats--figures{ background: #f5faff; }
 
 /* 4. étiquettes d'articles : pastille à la couleur du programme */
 :is(.story__tag, .impact-story__tag)[data-tone]{
@@ -7198,3 +7198,17 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
 [data-tone="lavender"]{ --tone-bg:var(--tone-lavender-bg); --tone-dot:var(--tone-lavender); --tone-ink:var(--tone-lavender-ink); }
 [data-tone="navy"]{ --tone-bg:var(--tone-navy-bg); --tone-dot:var(--tone-navy); --tone-ink:var(--tone-navy-ink); }
 [data-tone="green"]{ --tone-bg:var(--tone-green-bg); --tone-dot:var(--tone-green); --tone-ink:var(--tone-green-ink); }
+
+/* 2026-12-08 (at Yv's call) — « Impact stories » reprend le fond de « Take action »
+   (bleu nuit #0c2137, comme .cta) ; textes passés en clair. Annulation : retirer ce bloc
+   (ou globals.css.bak-impact-bg). */
+#main .impact-highlights{ background:#0c2137; color:var(--white); }
+#main .impact-highlights .eyebrow{ color:var(--white); }
+#main .impact-highlights__title,
+#main .impact-highlights__all,
+#main .impact-story__heading{ color:var(--white); }
+#main .impact-story__link:hover .impact-story__heading{ color:rgba(255,255,255,.78); }
+#main .impact-story__excerpt,
+#main .impact-story__meta{ color:rgba(255,255,255,.76); }
+#main .impact-story__cta{ color:var(--white); }
+#main .impact-story__tag:not([data-tone]){ color:rgba(255,255,255,.76); }
