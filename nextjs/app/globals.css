@@ -6977,3 +6977,107 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
 .cta{ background:#0c2137; }
 .cta::before{ background:rgba(12,33,55,.86); }
 
+/* ============================================================
+   2026-12-08 (at Yv's call) — « Latest from our partners » : « couvertures ».
+   Tuiles portrait dont la photo remplit la carte, titre posé dessus sur un
+   dégradé marine, pastille pays (couleur de la carte Mediascape) en haut.
+   Fond blanc (entre le panneau Funders et le CTA sombre). 4 colonnes ; 2 sous
+   900px ; 1 sous 560px.
+   ============================================================ */
+.pnews{ padding:clamp(56px, 8vh, 96px) var(--gutter); background:var(--white); }
+.pnews__head{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);
+  align-items:start;
+  gap:clamp(24px, 4vw, 64px);
+}
+.pnews__title{
+  margin:0;
+  font-family:var(--font-serif);
+  font-weight:600;
+  font-size:var(--home-h2, var(--fs-h2));
+  line-height:1.05;
+  letter-spacing:-.025em;
+  color:var(--navy-ink);
+}
+.pnews__text{ margin:0; max-width:40ch; font-size:17px; line-height:1.6; color:var(--ink-muted); }
+.pnews__all{
+  display:inline-flex; align-items:center; gap:10px;
+  margin-top:16px;
+  font-size:var(--fs-small); font-weight:600; color:var(--blue);
+}
+.pnews__all svg{ flex:none; transition:transform var(--dur-fast) var(--ease); }
+.pnews__all:hover svg{ transform:translateX(4px); }
+
+.pnews__grid{
+  list-style:none; margin:clamp(36px, 5vh, 64px) 0 0; padding:0;
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  gap:clamp(14px, 1.6vw, 24px);
+}
+.pnews__card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  aspect-ratio:3 / 4;
+  overflow:hidden;
+  border-radius:clamp(14px, 1.4vw, 20px);
+  background:var(--navy-panel);
+  color:var(--white);
+  isolation:isolate;
+}
+.pnews__media{ position:absolute; inset:0; z-index:-2; }
+.pnews__media img{
+  width:100%; height:100%; object-fit:cover; display:block;
+  transition:transform .5s var(--ease);
+}
+.pnews__media.is-fallback img{ object-fit:contain; padding:22%; background:var(--white); }
+.pnews__card:hover .pnews__media img,
+.pnews__card:focus-visible .pnews__media img{ transform:scale(1.05); }
+/* dégradé : lisibilité du titre quelle que soit la photo */
+.pnews__card::before{
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(to top, rgba(12,33,55,.94) 0%, rgba(12,33,55,.62) 38%, rgba(12,33,55,0) 68%);
+}
+.pnews__chip{
+  position:absolute; top:14px; left:14px;
+  display:inline-flex; align-items:center; gap:8px;
+  padding:5px 12px 5px 9px;
+  border-radius:999px;
+  background:rgba(255,255,255,.94);
+  color:var(--navy-ink);
+  font-size:var(--fs-label); font-weight:600; letter-spacing:var(--caps-tracking); text-transform:uppercase;
+}
+.pnews__chip i{ width:10px; height:10px; border-radius:50%; background:var(--navy); flex:none; }
+.pnews__body{ display:flex; flex-direction:column; gap:12px; padding:clamp(16px, 1.8vw, 22px); }
+.pnews__heading{
+  font-family:var(--font-serif); font-weight:600;
+  font-size:clamp(17px, 1.45vw, 21px); line-height:1.22; letter-spacing:-.01em;
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; overflow:hidden;
+}
+.pnews__meta{
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:var(--fs-small); color:rgba(255,255,255,.78);
+}
+.pnews__go{
+  display:inline-grid; place-items:center; width:32px; height:32px; border-radius:50%;
+  background:rgba(255,255,255,.16); color:var(--white);
+  transition:background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.pnews__card:hover .pnews__go,
+.pnews__card:focus-visible .pnews__go{ background:var(--red); transform:translateX(3px); }
+.pnews__card:focus-visible{ outline:2px solid var(--blue); outline-offset:3px; }
+
+@media (max-width:900px){
+  .pnews__head{ grid-template-columns:minmax(0, 1fr); gap:20px; }
+  .pnews__grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width:560px){
+  .pnews__grid{ grid-template-columns:minmax(0, 1fr); }
+  .pnews__card{ aspect-ratio:4 / 3; }
+}
+@media (prefers-reduced-motion:reduce){
+  .pnews__media img, .pnews__go, .pnews__all svg{ transition:none; }
+  .pnews__card:hover .pnews__media img{ transform:none; }
+}

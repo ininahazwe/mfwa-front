@@ -429,6 +429,39 @@ export async function getWork() {
 // 2026-12-08 (at Yv's call): 6 (was 4) — two columns of 3 on the homepage.
 const HOME_OPPORTUNITIES_COUNT = 6;
 
+// « Latest from our partners » — homepage, under « Our partners » (2026-12-08,
+// at Yv's call), like the live site's section of the same name: the most
+// recent entries of the WordPress "partner-highlights" post type (country
+// taxonomy, featured image, no excerpt). They are written by the partners
+// and live on mfwa.org, so every card links to the live permalink (the site's
+// own /articles/ template only knows stories and opportunities).
+// Each card carries its country's colour from the Mediascape map (getReach()).
+// null when WordPress can't answer or has nothing — the section is not rendered.
+const PARTNER_HIGHLIGHTS_COUNT = 4;
+const norm = (name) => String(name ?? "").toLowerCase().replace(/^the\s+/, "").replace(/[’']/g, "'").trim();
+export async function getPartnerHighlights() {
+  const posts = await getWpHomePosts({ perPage: PARTNER_HIGHLIGHTS_COUNT, base: "partner-highlights" }).catch((err) => {
+    console.error("getPartnerHighlights failed —", err);
+    return [];
+  });
+  if (!posts.length) return null;
+  const colors = new Map((await getReach()).countries.map((c) => [norm(c.name), c.color]));
+  return {
+    title: "Latest from our partners",
+    text: "News and activities from MFWA's country partners and networks across West Africa.",
+    viewAll: { label: "More from our partners", href: "https://mfwa.org/partner-highlights/" },
+    items: posts.slice(0, PARTNER_HIGHLIGHTS_COUNT).map((post) => ({
+      id: post.id,
+      link: post.sourceUrl,
+      heading: post.heading,
+      date: post.date,
+      country: post.countryName ?? "",
+      color: colors.get(norm(post.countryName)) ?? null,
+      image: post.image,
+    })),
+  };
+}
+
 export async function getHomeOpportunities() {
   const res = await getOpportunityPosts({ page: 1, perPage: HOME_OPPORTUNITIES_COUNT }).catch((err) => {
     console.error("getHomeOpportunities failed —", err);

@@ -21,7 +21,8 @@ import { getImpactStats } from "@/lib/content";
 import { getImpactHighlights } from "@/lib/content";
 import { getReach } from "@/lib/content";
 import { getWork } from "@/lib/content";
-import { getHomeOpportunities } from "@/lib/content";
+import { getHomeOpportunities, getPartnerHighlights } from "@/lib/content";
+import PartnerHighlights from "@/components/PartnerHighlights";
 import { getCta } from "@/lib/content";
 import { getNewsletter } from "@/lib/content";
 import { getFooter } from "@/lib/content";
@@ -49,6 +50,7 @@ export default async function Home() {
     reach,
     work,
     opportunities,
+    partnerHighlights,
     cta,
     newsletter,
     footer,
@@ -63,6 +65,7 @@ export default async function Home() {
     getReach(),
     getWork(),
     getHomeOpportunities(),
+    getPartnerHighlights(),
     getCta(),
     getNewsletter(),
     getFooter(),
@@ -109,6 +112,8 @@ export default async function Home() {
           {/*<Expertise data={expertise} />
           <ImpactStats data={impactStats} showFunders={false} />*/}
           <FundersSection data={impactStats} />
+          {/* 2026-12-08: latest partner-highlights from mfwa.org (null if WordPress can't answer) */}
+          {partnerHighlights && <PartnerHighlights data={partnerHighlights} />}
           <Cta data={cta} newsletter={newsletter} />
           {/* 2026-11-04: section thread in the left gutter (components/SectionThread.js) */}
           <SectionThread />
