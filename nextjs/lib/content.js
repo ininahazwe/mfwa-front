@@ -72,8 +72,11 @@ export async function getHeader() {
     // of its own, like on the old site); `children[].external` opens the
     // standalone site in a new tab. Revert: restore the flat 5-item array.
     nav: [
-      { label: "Our Work", href: "/programmes" },
-      { label: "Where We Work", href: "/where-we-work" },
+      { label: "Our Impact", href: "/impact-stories" },
+      // Retours com round 2 (2026-11-03): About gets a 3-entry dropdown.
+      // The parent stays a link to /about-us (NavDropdown/MobileNav support
+      // href + children). "Board & Staff" targets the #people block of the
+      // hub, which presents both and links to each directory.
       {
         label: "Publications",
         href: "/reports",
@@ -91,15 +94,13 @@ export async function getHeader() {
           { label: "Media Ownership Monitor", href: "https://ghana.mom-gmr.org/", external: true },
         ],
       },
-      { label: "Our Impact", href: "/impact-stories" },
-      // Retours com round 2 (2026-11-03): About gets a 3-entry dropdown.
-      // The parent stays a link to /about-us (NavDropdown/MobileNav support
-      // href + children). "Board & Staff" targets the #people block of the
-      // hub, which presents both and links to each directory.
+
       {
         label: "About us",
         href: "/about-us",
         children: [
+          { label: "Our Work", href: "/programmes" },
+          { label: "Where We Work", href: "/where-we-work" },
           { label: "Mission and vision", href: "/about-us#drives" },
           { label: "Board & Staff", href: "/about-us#people" },
           { label: "Partners & Funders", href: "/about-us/our-partners" },

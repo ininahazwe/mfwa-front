@@ -13,7 +13,7 @@
   --white:           #ffffff;
   --ink-muted:       #586a7e;   /* 2026-10-21 (a11y) : était #63758a — 4,2:1 seulement sur les fonds pâles, ≥4,7:1 désormais */
   --panel-muted:     #a6b6c6;
-  --hairline:        #cfcac1;
+  --hairline:        #ebebeb;
 
   /* 2026-11-04 (tasteskill.dev): fixed side padding, content width capped at
      --page-max and centred — the margin grows only on wide screens.
