@@ -111,9 +111,9 @@ export default async function Home() {
           <HomeOpportunities data={opportunities} />
           {/*<Expertise data={expertise} />
           <ImpactStats data={impactStats} showFunders={false} />*/}
-          <FundersSection data={impactStats} />
           {/* 2026-12-08: latest partner-highlights from mfwa.org (null if WordPress can't answer) */}
           {partnerHighlights && <PartnerHighlights data={partnerHighlights} />}
+          <FundersSection data={impactStats} />
           <Cta data={cta} newsletter={newsletter} />
           {/* 2026-11-04: section thread in the left gutter (components/SectionThread.js) */}
           <SectionThread />

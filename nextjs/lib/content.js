@@ -497,7 +497,7 @@ export async function getImpactStats() {
       eyebrow: null,
       // 2026-11-02 (design review I2): "Partners Highlights" -> sentence
       // case and singular, like the other section titles.
-      title: "Our partners",
+      title: "Our funders",
       count: funderLogos.length,
       countLabel: "funding partners",
       link: { label: "Meet our funding partners", href: "/about-us/our-partners/funding-partners" },
@@ -505,11 +505,9 @@ export async function getImpactStats() {
       // 2026-10-30: logos in a draggable horizontal rail + 3 entries below
       // to the partner pages (components/ImpactStats.js FundersSection).
       railLabel: "Funding partners' logos — drag or scroll sideways",
-      nav: [
-        { label: "Funding partners", desc: "The organisations that support our work", href: "/about-us/our-partners/funding-partners" },
-        { label: "National partners", desc: "Our partner organisations in all 16 countries", href: "/about-us/our-partners/national-partners" },
-        { label: "Our networks", desc: "The regional and global networks we belong to", href: "/about-us/our-partners/our-networks" },
-      ],
+      // 2026-12-09 (at Yv's call): the three entries (Funding partners / National
+      // partners / Our networks) are no longer shown on the homepage.
+      nav: [],
     },
     media: { src: "/images/ghana5.jpg", alt: "" },
     titleLines: ["From story", "to change."],
@@ -584,7 +582,7 @@ export async function getReach() {
     // 2026-10-16 (retours équipe com #4): was ["16 countries.", "One
     // region."]. (#20 asks for "Mediascape" under "Our Reach" — the same
     // heading; see the hand-off note, not applied twice.)
-    titleLines: ["Mediascape"],
+    titleLines: ["Countries highlights"],
     text: "We work across West Africa, supporting independent media and protecting press freedom in some of the region\u2019s most challenging environments.",
     link: { label: "Explore our countries", href: "/where-we-work" },
     // 2026-10-21 (homepage UX review, point 4): see Reach.js.

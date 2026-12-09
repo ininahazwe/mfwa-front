@@ -6192,6 +6192,7 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
   --home-h2:clamp(32px, 3.4vw, 50px);
 }
 #main > :is(.impact-highlights, .latest, .work, .reach, .opps, .expertise, .funders){ padding-block:var(--home-pad); }
+#main > .funders{ padding-block:calc(var(--home-pad) / 2); }
 #main > .cta .cta__inner{ padding-block:var(--home-pad); }
 #main :is(.impact-highlights__title, .latest__title, .work__title, .reach__title,
           .opps__title, .expertise__title, .funders__title, .cta__title){
@@ -6965,7 +6966,7 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
   margin-inline:var(--panel-inset);
   padding-inline:calc(var(--gutter) - var(--panel-inset));
   border-radius:var(--panel-radius);
-  background:#f5faff;
+  background:#ffffff;
   overflow:hidden; /* le rail de logos déborde vers le bord droit : on le coupe au bord du panneau */
 }
 .funders__logos a{ background:var(--white); }
@@ -6985,7 +6986,7 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
    Fond blanc (entre le panneau Funders et le CTA sombre). 4 colonnes ; 2 sous
    900px ; 1 sous 560px.
    ============================================================ */
-.pnews{ padding:clamp(56px, 8vh, 96px) var(--gutter); background:var(--white); }
+.pnews{ padding:clamp(56px, 8vh, 96px) var(--gutter); background:#f5faff; }
 .pnews__head{
   display:grid;
   grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);
