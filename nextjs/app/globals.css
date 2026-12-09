@@ -6272,7 +6272,7 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
 @media (max-width:640px){
   :root{ --panel-inset:8px; --panel-radius:20px; }
 }
-#main :is(.reach, .impact-highlights){ background:#f5f5f5; } /* 2026-11-19 : Impact stories = même panneau que Mediascape */
+#main :is(.reach, .impact-highlights){ background:#f5faff; } /* 2026-11-19 : Impact stories = même panneau que Mediascape */
 
 @media (max-width:640px){ :root{ --gutter:20px; } }
 @media (min-width:641px) and (max-width:1099px){ :root{ --gutter:32px; } }
@@ -6684,7 +6684,7 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
 .hero-banner{
   position:relative;
   isolation:isolate;
-  height:700px; /* 2026-12-08 : 500px -> 700px */
+  height:75vh; /* 2026-12-08 : 500px -> 700px */
   overflow:hidden;
   background:var(--navy-panel);
   color:var(--white);
@@ -7198,3 +7198,17 @@ img{ transition:opacity var(--dur-slow) var(--ease); }
 [data-tone="lavender"]{ --tone-bg:var(--tone-lavender-bg); --tone-dot:var(--tone-lavender); --tone-ink:var(--tone-lavender-ink); }
 [data-tone="navy"]{ --tone-bg:var(--tone-navy-bg); --tone-dot:var(--tone-navy); --tone-ink:var(--tone-navy-ink); }
 [data-tone="green"]{ --tone-bg:var(--tone-green-bg); --tone-dot:var(--tone-green); --tone-ink:var(--tone-green-ink); }
+
+/* 2026-12-09 (at Yv's call) — « Impact stories » uniquement : fond bleu nuit de
+   « Take action » (#0c2137, comme .cta) ; textes passés en clair.
+   Annulation : retirer ce bloc (ou globals.css.bak-impact-bg). */
+#main .impact-highlights{ background:#0c2137; color:var(--white); }
+#main .impact-highlights .eyebrow{ color:var(--white); }
+#main .impact-highlights__title,
+#main .impact-highlights__all,
+#main .impact-story__heading,
+#main .impact-story__cta{ color:var(--white); }
+#main .impact-story__link:hover .impact-story__heading{ color:rgba(255,255,255,.78); }
+#main .impact-story__excerpt,
+#main .impact-story__meta,
+#main .impact-story__tag:not([data-tone]){ color:rgba(255,255,255,.76); }
