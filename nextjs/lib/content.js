@@ -450,7 +450,7 @@ export async function getPartnerHighlights() {
   if (!posts.length) return null;
   const colors = new Map((await getReach()).countries.map((c) => [norm(c.name), c.color]));
   return {
-    title: "Latest from our partners",
+    title: "Latest from our National Partners",
     text: "News and activities from MFWA's country partners and networks across West Africa.",
     viewAll: { label: "More from our partners", href: "https://mfwa.org/partner-highlights/" },
     items: posts.slice(0, PARTNER_HIGHLIGHTS_COUNT).map((post) => ({
@@ -497,7 +497,7 @@ export async function getImpactStats() {
       eyebrow: null,
       // 2026-11-02 (design review I2): "Partners Highlights" -> sentence
       // case and singular, like the other section titles.
-      title: "Our funders",
+      title: "Our funding partners",
       count: funderLogos.length,
       countLabel: "funding partners",
       link: { label: "Meet our funding partners", href: "/about-us/our-partners/funding-partners" },
@@ -582,7 +582,7 @@ export async function getReach() {
     // 2026-10-16 (retours équipe com #4): was ["16 countries.", "One
     // region."]. (#20 asks for "Mediascape" under "Our Reach" — the same
     // heading; see the hand-off note, not applied twice.)
-    titleLines: ["Countries highlights"],
+    titleLines: ["Country highlights"],
     text: "We work across West Africa, supporting independent media and protecting press freedom in some of the region\u2019s most challenging environments.",
     link: { label: "Explore our countries", href: "/where-we-work" },
     // 2026-10-21 (homepage UX review, point 4): see Reach.js.
